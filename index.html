@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan My Journey – ToursDePakistan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --forest:   #0e3d26;
+      --forest-d: #092618;
+      --jade:     #1a7a52;
+      --jade-l:   #22a36c;
+      --gold:     #e8a90d;
+      --gold-l:   #f4c030;
+      --cream:    #f9f7f2;
+      --cream-d:  #f0ede4;
+      --ink:      #141f1a;
+      --ink-2:    #2e3d35;
+      --muted:    #6a7d72;
+      --mist:     #dde8e1;
+      --mist-l:   #eef3ef;
+      --white:    #ffffff;
+      --red:      #c0392b;
+      --shadow-sm: 0 2px 8px rgba(14,61,38,.08);
+      --shadow-md: 0 8px 28px rgba(14,61,38,.13);
+      --shadow-lg: 0 20px 60px rgba(14,61,38,.18);
+      --radius:   12px;
+      --radius-lg:18px;
+    }
+
+    /* ── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', ui-sans-serif, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── LAYOUT SHELL ───────────────────────────────────── */
+    .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+
+    /* ── TOP RIBBON ─────────────────────────────────────── */
+    .ribbon {
+      background: var(--forest-d);
+      color: rgba(255,255,255,.82);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      overflow: hidden;
+    }
+    .ribbon .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 40px;
+      flex-wrap: nowrap;
+    }
+    .ribbon-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ribbon-left svg { opacity: .7; flex-shrink: 0; }
+    .ribbon-left a { color: var(--gold-l); font-weight: 700; }
+    .ribbon-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .ribbon-right a {
+      color: rgba(255,255,255,.72);
+      font-weight: 600;
+      transition: color .15s;
+    }
+    .ribbon-right a:hover { color: var(--gold-l); }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--mist);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 12px rgba(14,61,38,.06);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--forest);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+    .brand-text b {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-text small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .site-nav a { color: var(--ink-2); transition: color .15s; }
+    .site-nav a:hover { color: var(--jade); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink) !important;
+      font-weight: 800;
+      font-size: 13.5px;
+      transition: background .15s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--gold-l); transform: translateY(-1px); }
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1.5px solid var(--mist);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── MOBILE NAV OVERLAY ─────────────────────────────── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--forest-d);
+      z-index: 200;
+      flex-direction: column;
+      padding: 28px 24px;
+      gap: 0;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-close {
+      align-self: flex-end;
+      color: white;
+      font-size: 28px;
+      line-height: 1;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .mobile-nav a {
+      display: block;
+      color: rgba(255,255,255,.88);
+      font-size: 22px;
+      font-weight: 700;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      background: var(--forest-d);
+    }
+    /* Topographic pattern SVG as data URI overlay – the "signature element" */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(9,38,24,.88) 0%, rgba(9,38,24,.5) 52%, rgba(9,38,24,.2) 100%),
+        url("destination-gallery.png") center / cover no-repeat;
+      z-index: 0;
+    }
+    .hero-topo {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: .06;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 0;
+      max-width: 700px;
+    }
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .breadcrumb span { color: var(--gold-l); }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5.5vw, 66px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -.02em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-l);
+    }
+    .hero p {
+      color: rgba(255,255,255,.8);
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 15px;
+      transition: background .15s, transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,169,13,.38); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,.38);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 14px;
+      transition: border-color .15s, background .15s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      background: rgba(9,38,24,.72);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .hero-stats .wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      min-height: 72px;
+    }
+    .stat-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+      border-right: 1px solid rgba(255,255,255,.1);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item b {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-l);
+      line-height: 1.1;
+    }
+    .stat-item small {
+      font-size: 11px;
+      color: rgba(255,255,255,.6);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    /* ── PLANNER SECTION ─────────────────────────────────── */
+    .planner-section {
+      background: var(--cream);
+      padding: 64px 0 80px;
+    }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--jade);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.8vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -.01em;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 680px;
+    }
+    .planner-header {
+      margin-bottom: 36px;
+    }
+
+    /* 2-col planner grid */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── FORM CARD ───────────────────────────────────────── */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* Progress stepper */
+    .progress-bar {
+      display: flex;
+      background: var(--mist-l);
+      border-bottom: 1px solid var(--mist);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .progress-bar::-webkit-scrollbar { display: none; }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 100px;
+      padding: 14px 10px;
+      border-right: 1px solid var(--mist);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: background .2s, color .2s;
+      flex: 1;
+      min-width: 0;
+    }
+    .step-item:last-child { border-right: none; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--mist);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      transition: background .2s, color .2s;
+      flex-shrink: 0;
+    }
+    .step-item.done { color: var(--jade); }
+    .step-item.done .step-num { background: var(--jade); color: var(--white); }
+    .step-item.active { color: var(--ink); background: var(--white); }
+    .step-item.active .step-num { background: var(--red); color: var(--white); box-shadow: 0 0 0 4px rgba(192,57,43,.15); }
+
+    /* Form body */
+    .form-body {
+      padding: 32px 36px 36px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .form-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .form-section-desc {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .field { grid-column: span 4; display: grid; gap: 6px; }
+    .field.col-6 { grid-column: span 6; }
+    .field.col-12 { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1.5px solid var(--mist);
+      border-radius: 10px;
+      background: #fbfcfa;
+      color: var(--ink);
+      padding: 0 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .18s, box-shadow .18s, background .18s;
+      appearance: auto;
+    }
+    .field textarea {
+      min-height: 100px;
+      padding: 12px 14px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--jade);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(26,122,82,.12);
+    }
+    .field.is-next input,
+    .field.is-next select,
+    .field.is-next textarea {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232,169,13,.15);
+      background: #fefdf8;
+    }
+    .field.is-locked {
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    /* Destination cards */
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .dest-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 160px;
+      cursor: pointer;
+      border: 2.5px solid transparent;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .dest-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .dest-card.active {
+      border-color: var(--white);
+      box-shadow: 0 0 0 3px var(--jade), var(--shadow-md);
+    }
+    .dest-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .3s;
+    }
+    .dest-card:hover .dest-bg { transform: scale(1.07); }
+    .dest-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.72) 100%);
+    }
+    .dest-info {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 1;
+      color: var(--white);
+    }
+    .dest-info b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .dest-info small { font-size: 11.5px; color: rgba(255,255,255,.78); font-weight: 500; line-height: 1.4; }
+    .dest-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--jade);
+      display: none;
+      place-items: center;
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+      z-index: 1;
+    }
+    .dest-card.active .dest-check { display: grid; }
+
+    /* Style option cards */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .style-card {
+      border: 1.5px solid var(--mist);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .18s, box-shadow .18s, transform .18s;
+    }
+    .style-card:hover { transform: translateY(-2px); border-color: var(--jade); box-shadow: var(--shadow-sm); }
+    .style-card.active { border-color: var(--forest); background: #f4f9f6; box-shadow: 0 0 0 3px rgba(14,61,38,.08); }
+    .style-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--mist-l);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .style-card.active .style-icon { background: var(--jade); }
+    .style-card b { display: block; font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .style-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .style-price {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--jade);
+      background: #eaf4ef;
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .style-card.active .style-price { background: var(--jade); color: white; }
+
+    /* Counter row */
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .counter-box {
+      border: 1.5px solid var(--mist);
+      border-radius: var(--radius);
+      background: #fbfcfa;
+      padding: 14px;
+      transition: opacity .2s;
+    }
+    .counter-box.is-locked { opacity: .4; pointer-events: none; }
+    .counter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .counter-head b { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+    .counter-head span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .counter-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .counter-btn {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--mist);
+      border-radius: 50%;
+      background: var(--white);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--jade);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      line-height: 1;
+    }
+    .counter-btn:hover { background: var(--jade); border-color: var(--jade); color: white; }
+    .counter-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .counter-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+      min-width: 28px;
+    }
+
+    /* Interest chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1.5px solid var(--mist);
+      border-radius: 999px;
+      background: var(--white);
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .chip:hover { border-color: var(--jade); }
+    .chip.active { background: var(--forest); border-color: var(--forest); color: var(--white); }
+
+    /* Form actions */
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--mist-l);
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .18s;
+      border: none;
+    }
+    .act-btn.gold { background: var(--gold); color: var(--ink); }
+    .act-btn.gold:hover { background: var(--gold-l); box-shadow: 0 6px 20px rgba(232,169,13,.35); transform: translateY(-1px); }
+    .act-btn.green { background: #25d366; color: var(--white); }
+    .act-btn.green:hover { background: #20b85a; box-shadow: 0 6px 20px rgba(37,211,102,.3); transform: translateY(-1px); }
+    .act-btn.light { background: var(--mist-l); color: var(--ink-2); border: 1.5px solid var(--mist); }
+    .act-btn.light:hover { background: var(--cream-d); }
+    .act-btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+    /* ── SIDEBAR ─────────────────────────────────────────── */
+    .sidebar {
+      display: grid;
+      gap: 16px;
+      position: sticky;
+      top: 92px;
+    }
+    .side-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .side-card-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--mist-l);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .side-card-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .side-card-body { padding: 18px 20px; }
+
+    /* Quote card */
+    .quote-card { border-left: 4px solid var(--gold); }
+    .quote-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .quote-note { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    .quote-rows { display: grid; gap: 10px; margin-bottom: 16px; }
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--mist-l);
+    }
+    .quote-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .quote-row span { color: var(--muted); }
+    .quote-row strong { color: var(--ink); text-align: right; font-weight: 700; font-size: 13px; }
+
+    /* Map card */
+    .map-visual {
+      height: 190px;
+      border-radius: 10px;
+      background: linear-gradient(155deg, #ddeee5, #c3ddd1);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-visual svg { width: 100%; height: 100%; }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 14px; }
+    .tl-item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
+    .tl-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .tl-content b { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .tl-content p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Match packages */
+    .match-card {
+      border: 1px solid var(--mist-l);
+      border-radius: 10px;
+      background: #fbfcfa;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .match-card:last-child { margin-bottom: 0; }
+    .match-name { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag.green { background: #e8f4ee; color: var(--jade); }
+    .tag.gold { background: #fef4d9; color: #8a5f07; }
+    .tag.blue { background: #e6f0f7; color: #1d5880; }
+
+    /* ── WHY SECTION ─────────────────────────────────────── */
+    .why-section { padding: 80px 0; background: var(--forest); }
+    .why-section .section-title { color: var(--white); margin-bottom: 14px; }
+    .why-section .section-sub { color: rgba(255,255,255,.68); margin-bottom: 48px; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .why-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      transition: background .2s, transform .2s;
+    }
+    .why-card:hover { background: rgba(255,255,255,.1); transform: translateY(-3px); }
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--gold);
+      opacity: .5;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .why-card h3 { font-size: 17px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+    .why-card p { font-size: 13.5px; color: rgba(255,255,255,.62); line-height: 1.65; }
+
+    /* ── CONTACT STRIP ───────────────────────────────────── */
+    .contact-strip { padding: 64px 0; background: var(--cream-d); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .contact-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--forest);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .contact-item b { display: block; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin-bottom: 4px; }
+    .contact-item span { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+
+    /* ── FAQ ─────────────────────────────────────────────── */
+    .faq-section { padding: 80px 0; background: var(--white); }
+    .faq-section .section-title { text-align: center; }
+    .faq-section .section-sub { text-align: center; margin-inline: auto; margin-bottom: 48px; }
+    .faq-list { max-width: 840px; margin-inline: auto; display: grid; gap: 12px; }
+    details {
+      border: 1.5px solid var(--mist);
+      border-radius: var(--radius);
+      background: var(--white);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    details[open] { border-color: var(--jade); }
+    summary {
+      list-style: none;
+      padding: 18px 22px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--ink);
+    }
+    summary::-webkit-details-marker { display: none; }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--mist-l);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--jade);
+      flex-shrink: 0;
+      transition: background .2s, color .2s;
+    }
+    details[open] .faq-icon { background: var(--jade); color: white; }
+    details p {
+      margin: 0;
+      padding: 0 22px 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.72;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .site-footer {
+      background: var(--forest-d);
+      color: rgba(255,255,255,.72);
+      padding: 64px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .footer-brand b {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .footer-brand p { font-size: 13.5px; line-height: 1.7; margin-bottom: 16px; }
+    .footer-social { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .15s;
+    }
+    .social-btn:hover { background: var(--jade); color: white; }
+    .footer-col h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: white; margin-bottom: 16px; }
+    .footer-links { display: grid; gap: 9px; }
+    .footer-links a { color: rgba(255,255,255,.62); font-size: 13.5px; transition: color .15s; }
+    .footer-links a:hover { color: var(--gold-l); }
+    .newsletter-input {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .newsletter-input input {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.07);
+      color: white;
+      padding: 0 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    .newsletter-input input::placeholder { color: rgba(255,255,255,.38); }
+    .newsletter-input input:focus { border-color: var(--jade); }
+    .newsletter-input button {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--jade);
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .newsletter-input button:hover { background: var(--jade-l); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.42);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FLOATING WHATSAPP ───────────────────────────────── */
+    .float-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 54px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: #25d366;
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 8px 32px rgba(37,211,102,.42);
+      text-decoration: none;
+      animation: wa-pulse 2.5s infinite;
+    }
+    .float-wa:hover { background: #20b85a; transform: translateY(-2px); animation: none; }
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,.42); }
+      50% { box-shadow: 0 8px 40px rgba(37,211,102,.65); }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .planner-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .ribbon .wrap { flex-wrap: wrap; padding: 10px 0; gap: 8px; min-height: auto; }
+      .ribbon-right { gap: 10px; }
+      .site-nav { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats .wrap { flex-wrap: wrap; min-height: auto; }
+      .stat-item { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .style-grid { grid-template-columns: 1fr; }
+      .counter-row { grid-template-columns: repeat(2, 1fr); }
+      .field-grid { grid-template-columns: 1fr; }
+      .field, .field.col-6 { grid-column: 1 / -1; }
+      .form-body { padding: 20px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
+      .hero h1 { font-size: 36px; }
+      .hero-content { padding: 60px 0 100px; }
+      .float-wa span { display: none; }
+      .float-wa { width: 54px; padding: 0; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .progress-bar .step-label { display: none; }
+      .step-item { min-width: 44px; padding: 12px 6px; }
+      .dest-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOP RIBBON ──────────────────────────────────────── -->
+<div class="ribbon">
+  <div class="wrap">
+    <div class="ribbon-left">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      For information call: <a href="tel:+923703049245">+92 370 304 9245</a>
+    </div>
+    <div class="ribbon-right">
+      <a href="https://www.facebook.com/people/Tours-De-Pakistan/61589669103447/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/ToursDePakistan" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.instagram.com/toursdepakistanofficial/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@ToursDePakistan" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@toursdepakistan" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── HEADER ──────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://toursdepakistan.com/">
+      <div class="brand-mark">T</div>
+      <div class="brand-text">
+        <b>ToursDePakistan</b>
+        <small>Luxury Pakistan Tours & Private Journeys</small>
+      </div>
+    </a>
+    <nav class="site-nav">
+      <a href="https://toursdepakistan.com/">Home</a>
+      <a href="https://toursdepakistan.com/destinations/">Destinations</a>
+      <a href="https://toursdepakistan.com/destinations/hunza-valley/">Hunza Valley</a>
+      <a href="https://toursdepakistan.com/destinations/skardu/">Skardu</a>
+      <a href="https://toursdepakistan.com/about-us/">About Us</a>
+      <a href="https://toursdepakistan.com/contact-us/">Contact Us</a>
+      <a class="nav-cta" href="#planner">Plan My Journey</a>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">≡</button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="https://toursdepakistan.com/">Home</a>
+  <a href="https://toursdepakistan.com/destinations/">Destinations</a>
+  <a href="https://toursdepakistan.com/destinations/hunza-valley/">Hunza Valley</a>
+  <a href="https://toursdepakistan.com/destinations/skardu/">Skardu</a>
+  <a href="https://toursdepakistan.com/about-us/">About Us</a>
+  <a href="https://toursdepakistan.com/contact-us/">Contact Us</a>
+  <a href="#planner" style="color:var(--gold-l);margin-top:12px">Plan My Journey →</a>
+</div>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section class="hero">
+  <!-- Topographic SVG lines (signature element) -->
+  <svg class="hero-topo" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,320 Q120,280 240,310 Q360,340 480,280 Q600,220 720,260 Q840,300 960,240 Q1080,180 1200,220 Q1320,260 1400,200" fill="none" stroke="white" stroke-width="1.5"/>
+    <path d="M0,370 Q120,330 240,360 Q360,390 480,330 Q600,270 720,310 Q840,350 960,290 Q1080,230 1200,270 Q1320,310 1400,250" fill="none" stroke="white" stroke-width="1"/>
+    <path d="M0,420 Q120,380 240,410 Q360,440 480,380 Q600,320 720,360 Q840,400 960,340 Q1080,280 1200,320 Q1320,360 1400,300" fill="none" stroke="white" stroke-width=".8"/>
+    <path d="M0,270 Q150,240 300,258 Q450,276 600,220 Q750,164 900,200 Q1050,236 1200,180 Q1320,140 1400,160" fill="none" stroke="white" stroke-width="1.2"/>
+    <path d="M0,460 Q200,430 400,450 Q600,470 800,410 Q1000,350 1200,390 Q1300,410 1400,380" fill="none" stroke="white" stroke-width=".6"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="breadcrumb">Home <span>/</span> Plan My Journey</div>
+      <h1>Plan Your <em>Journey</em><br>Through Pakistan.</h1>
+      <p>Tell us about your travel plans and our destination specialists will craft a personalized private itinerary tailored to your interests, style, and schedule.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#planner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 9m0 8V9m0 0L9 7"/></svg>
+          Start Planning
+        </a>
+        <a class="btn-secondary" href="tel:+923703049245">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Call +92 370 304 9245
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="stat-item"><b>500+</b><small>Private Tours</small></div>
+      <div class="stat-item"><b>12+</b><small>Destinations</small></div>
+      <div class="stat-item"><b>4.9★</b><small>Guest Rating</small></div>
+      <div class="stat-item"><b>24/7</b><small>Travel Support</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PLANNER ──────────────────────────────────────────── -->
+<section class="planner-section" id="planner">
+  <div class="wrap">
+    <div class="planner-header">
+      <div class="section-eyebrow">Custom Private Journeys</div>
+      <h2 class="section-title">Design Your Itinerary</h2>
+      <p class="section-sub">Choose your destination, travel style, and comfort level. We'll build a live quote and send your plan straight to WhatsApp.</p>
+    </div>
+
+    <div class="planner-grid">
+
+      <!-- FORM CARD -->
+      <div class="form-card">
+
+        <!-- Progress stepper -->
+        <div class="progress-bar" role="list" aria-label="Planning steps">
+          <div class="step-item active" role="listitem"><div class="step-num" id="sn1">1</div><span class="step-label">Dates</span></div>
+          <div class="step-item" role="listitem"><div class="step-num" id="sn2">2</div><span class="step-label">Origin</span></div>
+          <div class="step-item" role="listitem"><div class="step-num" id="sn3">3</div><span class="step-label">Destination</span></div>
+          <div class="step-item" role="listitem"><div class="step-num" id="sn4">4</div><span class="step-label">Duration</span></div>
+          <div class="step-item" role="listitem"><div class="step-num" id="sn5">5</div><span class="step-label">Comfort</span></div>
+          <div class="step-item" role="listitem"><div class="step-num" id="sn6">6</div><span class="step-label">Guests</span></div>
+          <div class="step-item" role="listitem"><div class="step-num" id="sn7">7</div><span class="step-label">Review</span></div>
+        </div>
+
+        <div class="form-body">
+
+          <!-- 1. Basics -->
+          <div>
+            <p class="form-section-title">Travel basics</p>
+            <p class="form-section-desc">Set your start date and departure city — these shape the entire quote.</p>
+            <div class="field-grid">
+              <div class="field" id="fld-start">
+                <label for="start">Trip start date</label>
+                <input id="start" type="date">
+              </div>
+              <div class="field" id="fld-origin">
+                <label for="origin">Departure city</label>
+                <select id="origin" disabled>
+                  <option value="">Select city</option>
+                  <option>Islamabad</option>
+                  <option>Lahore</option>
+                  <option>Karachi</option>
+                  <option>Peshawar</option>
+                </select>
+              </div>
+              <div class="field" id="fld-duration">
+                <label for="duration">Duration</label>
+                <select id="duration" disabled>
+                  <option value="">Select duration</option>
+                  <option value="3">3 days</option>
+                  <option value="5">5 days</option>
+                  <option value="7">7 days</option>
+                  <option value="10">10 days</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Destination -->
+          <div>
+            <p class="form-section-title">Choose your destination</p>
+            <p class="form-section-desc">Select the region that calls to you most.</p>
+            <div class="dest-grid" id="destGrid">
+              <button class="dest-card" data-dest="Hunza Valley" type="button" aria-pressed="false">
+                <div class="dest-bg" style="background:linear-gradient(145deg,#0a2e1a,#1a5c33);"></div>
+                <div class="dest-overlay"></div>
+                <div class="dest-check">✓</div>
+                <div class="dest-info"><b>Hunza Valley</b><small>Forts, lake views, Karakoram scenery</small></div>
+              </button>
+              <button class="dest-card" data-dest="Skardu" type="button" aria-pressed="false">
+                <div class="dest-bg" style="background:linear-gradient(145deg,#1a2a3a,#2e5070);"></div>
+                <div class="dest-overlay"></div>
+                <div class="dest-check">✓</div>
+                <div class="dest-info"><b>Skardu</b><small>Lakes, cold desert, high mountain roads</small></div>
+              </button>
+              <button class="dest-card" data-dest="Kaghan Valley" type="button" aria-pressed="false">
+                <div class="dest-bg" style="background:linear-gradient(145deg,#0e3020,#2a6040);"></div>
+                <div class="dest-overlay"></div>
+                <div class="dest-check">✓</div>
+                <div class="dest-info"><b>Kaghan Valley</b><small>Green valleys, rivers, family stops</small></div>
+              </button>
+              <button class="dest-card" data-dest="Swat & Kalam" type="button" aria-pressed="false">
+                <div class="dest-bg" style="background:linear-gradient(145deg,#1a3020,#3a6040);"></div>
+                <div class="dest-overlay"></div>
+                <div class="dest-check">✓</div>
+                <div class="dest-info"><b>Swat & Kalam</b><small>Pine forests, meadows, soft adventure</small></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Style -->
+          <div>
+            <p class="form-section-title">Travel style</p>
+            <p class="form-section-desc">This shapes the pace, hotels, and activities across your itinerary.</p>
+            <div class="style-grid" id="styleGrid">
+              <button class="style-card active" data-style="balanced" type="button">
+                <div class="style-icon">🧭</div>
+                <b>Balanced Private Tour</b>
+                <p>Comfortable pace, scenic stops, trusted hotels, and great value for most families.</p>
+                <span class="style-price">Recommended</span>
+              </button>
+              <button class="style-card" data-style="adventure" type="button">
+                <div class="style-icon">⛰</div>
+                <b>Adventure Route</b>
+                <p>Jeep tracks, hikes, high viewpoints, early departures, and longer road days.</p>
+                <span class="style-price">+ PKR 24,000</span>
+              </button>
+              <button class="style-card" data-style="luxury" type="button">
+                <div class="style-icon">✦</div>
+                <b>Slow Luxury Journey</b>
+                <p>Better rooms, late starts, curated dinners, and a noticeably softer pace.</p>
+                <span class="style-price">+ PKR 58,000</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Comfort -->
+          <div>
+            <p class="form-section-title">Comfort &amp; transport</p>
+            <p class="form-section-desc">Hotel category and vehicle type influence the price estimate significantly.</p>
+            <div class="field-grid">
+              <div class="field col-6" id="fld-hotel">
+                <label for="hotel">Hotel category</label>
+                <select id="hotel" disabled>
+                  <option value="">Select hotel category</option>
+                  <option value="standard">Standard comfort</option>
+                  <option value="deluxe">Deluxe scenic</option>
+                  <option value="premium">Premium boutique</option>
+                  <option value="luxury">Luxury signature</option>
+                </select>
+              </div>
+              <div class="field col-6" id="fld-transport">
+                <label for="transport">Transport type</label>
+                <select id="transport" disabled>
+                  <option value="">Select transport</option>
+                  <option value="sedan">Private sedan</option>
+                  <option value="suv">4×4 SUV</option>
+                  <option value="van">Family van</option>
+                  <option value="coaster">Coaster group coach</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Guests -->
+          <div>
+            <p class="form-section-title">Guests &amp; rooms</p>
+            <p class="form-section-desc">Adjust traveler count, rooms, and vehicle numbers.</p>
+            <div class="counter-row" id="countersRow">
+              <div class="counter-box is-locked">
+                <div class="counter-head"><b>Adults</b><span>12+ yrs</span></div>
+                <div class="counter-ctrl">
+                  <button class="counter-btn" data-key="adults" data-d="-1" type="button">−</button>
+                  <div class="counter-val" id="v-adults">0</div>
+                  <button class="counter-btn" data-key="adults" data-d="1" type="button">+</button>
+                </div>
+              </div>
+              <div class="counter-box is-locked">
+                <div class="counter-head"><b>Children</b><span>2–11 yrs</span></div>
+                <div class="counter-ctrl">
+                  <button class="counter-btn" data-key="children" data-d="-1" type="button">−</button>
+                  <div class="counter-val" id="v-children">0</div>
+                  <button class="counter-btn" data-key="children" data-d="1" type="button">+</button>
+                </div>
+              </div>
+              <div class="counter-box is-locked">
+                <div class="counter-head"><b>Rooms</b><span>per night</span></div>
+                <div class="counter-ctrl">
+                  <button class="counter-btn" data-key="rooms" data-d="-1" type="button">−</button>
+                  <div class="counter-val" id="v-rooms">0</div>
+                  <button class="counter-btn" data-key="rooms" data-d="1" type="button">+</button>
+                </div>
+              </div>
+              <div class="counter-box is-locked">
+                <div class="counter-head"><b>Vehicles</b><span>private</span></div>
+                <div class="counter-ctrl">
+                  <button class="counter-btn" data-key="vehicles" data-d="-1" type="button">−</button>
+                  <div class="counter-val" id="v-vehicles">0</div>
+                  <button class="counter-btn" data-key="vehicles" data-d="1" type="button">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Interests -->
+          <div>
+            <p class="form-section-title">Add-ons &amp; special requests</p>
+            <p class="form-section-desc">Select anything relevant — these shape the team's follow-up and final quote.</p>
+            <div class="chip-row">
+              <button class="chip active" data-interest="Local guide" type="button">Local guide</button>
+              <button class="chip active" data-interest="Airport pickup" type="button">Airport pickup</button>
+              <button class="chip" data-interest="Photo stops" type="button">Photo stops</button>
+              <button class="chip" data-interest="Welcome dinner" type="button">Welcome dinner</button>
+              <button class="chip" data-interest="Luxury rooms" type="button">Luxury rooms</button>
+              <button class="chip" data-interest="Easy pace" type="button">Easy pace</button>
+              <button class="chip" data-interest="Honeymoon setup" type="button">Honeymoon setup</button>
+              <button class="chip" data-interest="Vegetarian meals" type="button">Vegetarian meals</button>
+            </div>
+          </div>
+
+          <!-- 7. Contact -->
+          <div>
+            <p class="form-section-title">Receive your custom plan</p>
+            <p class="form-section-desc">We'll send a personalised quote and full itinerary to your WhatsApp within a few hours.</p>
+            <div class="field-grid">
+              <div class="field col-6" id="fld-name">
+                <label for="name">Your name</label>
+                <input id="name" placeholder="Full name" disabled>
+              </div>
+              <div class="field col-6" id="fld-phone">
+                <label for="phone">WhatsApp number</label>
+                <input id="phone" placeholder="+92 300 0000000" disabled>
+              </div>
+              <div class="field col-12" id="fld-notes">
+                <label for="notes">Special notes</label>
+                <textarea id="notes" placeholder="Honeymoon setup, elderly parents, vegetarian meals, photography route, luxury hotel preference…" disabled></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button class="act-btn gold" id="designBtn" disabled type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 9m0 8V9m0 0L9 7"/></svg>
+              Build My Itinerary
+            </button>
+            <button class="act-btn green" id="whatsappBtn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.99 2C6.477 2 2 6.477 2 11.99c0 1.848.494 3.589 1.358 5.09L2 22l5.053-1.332A9.934 9.934 0 0011.99 22C17.523 22 22 17.523 22 11.99 22 6.477 17.523 2 11.99 2z"/></svg>
+              Send to WhatsApp
+            </button>
+            <button class="act-btn light" id="resetBtn" type="button">Reset</button>
+          </div>
+
+        </div><!-- /form-body -->
+      </div><!-- /form-card -->
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <!-- Quote -->
+        <div class="side-card quote-card">
+          <div class="side-card-head">
+            <h3>Your private quote</h3>
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--jade)">Live estimate</span>
+          </div>
+          <div class="side-card-body">
+            <div class="quote-price" id="priceDisplay">PKR 0</div>
+            <p class="quote-note">Estimated total for your private trip. Final quote confirmed after agent review.</p>
+            <div class="quote-rows">
+              <div class="quote-row"><span>Route</span><strong id="q-route">Select origin & destination</strong></div>
+              <div class="quote-row"><span>Duration</span><strong id="q-trip">Select duration</strong></div>
+              <div class="quote-row"><span>Travelers</span><strong id="q-travelers">0 adults, 0 children</strong></div>
+              <div class="quote-row"><span>Comfort</span><strong id="q-comfort">Select hotel & transport</strong></div>
+            </div>
+            <button class="act-btn gold" style="width:100%;justify-content:center;" id="reserveBtn" type="button">Reserve this trip</button>
+          </div>
+        </div>
+
+        <!-- Map preview -->
+        <div class="side-card">
+          <div class="side-card-head"><h3>Route preview</h3></div>
+          <div class="side-card-body" style="padding-top:0">
+            <div class="map-visual">
+              <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg">
+                <!-- Pakistan silhouette (simplified) -->
+                <path d="M120,30 L165,18 L210,24 L240,15 L265,30 L280,55 L290,85 L285,115 L270,140 L250,160 L220,170 L195,165 L175,155 L158,140 L145,120 L130,105 L118,85 L108,60 Z" fill="#c3ddd1" stroke="#a8cfc0" stroke-width="1.5"/>
+                <!-- Route dots -->
+                <circle cx="145" cy="85" r="6" fill="#0e3d26"/>
+                <circle cx="185" cy="50" r="7" fill="#e8a90d"/>
+                <circle cx="230" cy="65" r="6" fill="#1a7a52"/>
+                <!-- Route line -->
+                <path d="M145,85 Q165,60 185,50 Q210,55 230,65" fill="none" stroke="#1a7a52" stroke-width="2" stroke-dasharray="5,4"/>
+                <!-- Labels -->
+                <text x="145" y="100" font-size="9" fill="#0e3d26" font-family="Inter" font-weight="700" text-anchor="middle">Origin</text>
+                <text x="185" y="42" font-size="9" fill="#8a5f07" font-family="Inter" font-weight="700" text-anchor="middle">Destination</text>
+                <!-- Corner label -->
+                <text x="12" y="182" font-size="10" fill="#6a7d72" font-family="Inter" font-weight="700">Pakistan Route Preview</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Itinerary preview -->
+        <div class="side-card">
+          <div class="side-card-head"><h3>Itinerary preview</h3></div>
+          <div class="side-card-body">
+            <div class="timeline" id="timeline">
+              <div class="tl-item">
+                <div class="tl-dot" style="background:var(--mist);color:var(--muted)">—</div>
+                <div class="tl-content">
+                  <b>Select your details above</b>
+                  <p>Your personalised itinerary preview will appear here as you fill in the planner.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Best match packages -->
+        <div class="side-card">
+          <div class="side-card-head"><h3>Best matching packages</h3></div>
+          <div class="side-card-body">
+            <div class="match-card">
+              <div class="match-name" id="matchOne">Hunza Valley Signature Escape</div>
+              <div class="tag-row">
+                <span class="tag green">private guide</span>
+                <span class="tag gold">breakfast inc.</span>
+                <span class="tag blue">view rooms</span>
+              </div>
+            </div>
+            <div class="match-card">
+              <div class="match-name" id="matchTwo">Family Scenic Route</div>
+              <div class="tag-row">
+                <span class="tag green">easy pace</span>
+                <span class="tag gold">hotel upgrade</span>
+                <span class="tag blue">photo stops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div><!-- /planner-grid -->
+  </div>
+</section>
+
+<!-- ── CONTACT STRIP ────────────────────────────────────── -->
+<section class="contact-strip">
+  <div class="wrap">
+    <div style="margin-bottom:32px">
+      <div class="section-eyebrow">Get in touch</div>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,34px)">Contact Information</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div><b>WhatsApp</b><span>+92 370 304 9245</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div><b>Email Us</b><span>info@toursdepakistan.com</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><b>Our Location</b><span>F-68 Defence View Phase-2 Karachi, Pakistan</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div><b>Office Hours</b><span>Mon – Sat, 9:00 AM – 6:00 PM PKT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY SECTION ──────────────────────────────────────── -->
+<section class="why-section">
+  <div class="wrap">
+    <div class="section-eyebrow" style="color:var(--gold-l)">Why choose us</div>
+    <h2 class="section-title" style="color:var(--white);max-width:520px;margin-bottom:14px">Why Travel With ToursDePakistan</h2>
+    <p class="section-sub" style="margin-bottom:48px">Exceptional journeys begin with local knowledge, thoughtful planning, and a genuine understanding of what travelers seek.</p>
+    <div class="why-grid">
+      <article class="why-card">
+        <div class="why-num">01</div>
+        <h3>Tailored Itineraries</h3>
+        <p>Every journey is planned around your interests, preferred pace, travel style, and expectations. No templates, no compromises.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-num">02</div>
+        <h3>Local Expertise</h3>
+        <p>Travel with insight beyond guidebooks — from scenic northern routes to cultural heritage and spiritual destinations.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-num">03</div>
+        <h3>Premium Stays</h3>
+        <p>We select luxury hotels, boutique properties, scenic resorts, and heritage accommodations with genuine care.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-num">04</div>
+        <h3>Complete Support</h3>
+        <p>From first inquiry to the final day of travel, our team remains available to support every aspect of your journey.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────────────── -->
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-eyebrow" style="margin-inline:auto;display:flex;justify-content:center">Common questions</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Clear answers for travelers planning private, luxury, cultural, and adventure journeys across Pakistan.</p>
+    <div class="faq-list">
+      <details open>
+        <summary>Can I customize my itinerary?<span class="faq-icon">−</span></summary>
+        <p>Yes. Every journey can be tailored to your interests, travel style, schedule, and budget — whether you're seeking a luxury escape, photography route, cultural immersion, or family holiday.</p>
+      </details>
+      <details>
+        <summary>Which destinations are best for first-time travelers?<span class="faq-icon">+</span></summary>
+        <p>For first-time visitors, we often recommend a combination of Hunza Valley, Skardu, Lahore, and Islamabad — offering mountain scenery, culture, comfort, and accessible routes all in one trip.</p>
+      </details>
+      <details>
+        <summary>Do you arrange hotels, guides, and transport?<span class="faq-icon">+</span></summary>
+        <p>Yes. Journeys can include private transportation, domestic flights, experienced local guides, airport transfers, accommodations, and curated experiences — all in one package.</p>
+      </details>
+      <details>
+        <summary>When is the best time to visit northern Pakistan?<span class="faq-icon">+</span></summary>
+        <p>Spring and autumn are ideal for most travelers. Summer works well for northern mountain regions. The best timing depends on your chosen route and preferred experiences.</p>
+      </details>
+      <details>
+        <summary>Is Pakistan safe for international travelers?<span class="faq-icon">+</span></summary>
+        <p>Yes. Pakistan has become an increasingly popular destination. We carefully design itineraries, work with trusted local partners, and provide dedicated support to ensure a comfortable and secure experience.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <b>ToursDePakistan</b>
+        <p>Luxury journeys across Pakistan crafted with global standards and authentic local hospitality.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="https://www.facebook.com/people/Tours-De-Pakistan/61589669103447/" target="_blank" rel="noopener" title="Facebook">f</a>
+          <a class="social-btn" href="https://x.com/ToursDePakistan" target="_blank" rel="noopener" title="X / Twitter">𝕏</a>
+          <a class="social-btn" href="https://www.instagram.com/toursdepakistanofficial/" target="_blank" rel="noopener" title="Instagram">▦</a>
+          <a class="social-btn" href="https://www.youtube.com/@ToursDePakistan" target="_blank" rel="noopener" title="YouTube">▶</a>
+          <a class="social-btn" href="https://www.tiktok.com/@toursdepakistan" target="_blank" rel="noopener" title="TikTok">♪</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="https://toursdepakistan.com/">Home</a>
+          <a href="https://toursdepakistan.com/destinations/">Destinations</a>
+          <a href="https://toursdepakistan.com/about-us/">About Us</a>
+          <a href="https://toursdepakistan.com/contact-us/">Contact Us</a>
+          <a href="https://toursdepakistan.com/plan-my-journey/">Plan My Journey</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <div class="footer-links">
+          <a href="tel:+923703049245">+92 370 304 9245</a>
+          <a href="mailto:info@toursdepakistan.com">info@toursdepakistan.com</a>
+          <span style="color:rgba(255,255,255,.5);font-size:13.5px;line-height:1.6">F-68 Defence View Phase-2<br>Karachi, Pakistan</span>
+        </div>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;line-height:1.65;margin-bottom:0">Receive travel ideas, destination updates, and private journey inspiration.</p>
+        <div class="newsletter-input">
+          <input type="email" placeholder="Your email address" aria-label="Email address">
+          <button type="button">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ToursDePakistan · All Rights Reserved · OMGuys &amp; Eventica Company</span>
+      <span>Luxury Pakistan Tours &amp; Private Journeys</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT ─────────────────────────────────────── -->
+<a class="float-wa" id="floatWa" href="https://wa.me/923703049245" target="_blank" rel="noopener" aria-label="WhatsApp us">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.99 2C6.477 2 2 6.477 2 11.99c0 1.848.494 3.589 1.358 5.09L2 22l5.053-1.332A9.934 9.934 0 0011.99 22C17.523 22 22 17.523 22 11.99 22 6.477 17.523 2 11.99 2z"/></svg>
+  <span>WhatsApp us</span>
+</a>
+
+<!-- ── SCRIPT ─────────────────────────────────────────────── -->
+<script>
+  /* ── State ────────────────────────────────────────────── */
+  const S = {
+    dest: '',
+    style: 'balanced',
+    adults: 0, children: 0, rooms: 0, vehicles: 0,
+    interests: ['Local guide', 'Airport pickup']
+  };
+
+  /* ── Pricing tables ───────────────────────────────────── */
+  const BASE = { 'Hunza Valley': 148000, 'Skardu': 168000, 'Kaghan Valley': 108000, 'Swat & Kalam': 118000 };
+  const HOTEL = { standard: 0, deluxe: 42000, premium: 84000, luxury: 156000 };
+  const RIDE  = { sedan: 26000, suv: 47000, van: 39000, coaster: 76000 };
+  const STYLE = { balanced: 0, adventure: 24000, luxury: 58000 };
+  const INT   = { 'Local guide': 14000, 'Airport pickup': 6000, 'Photo stops': 9000, 'Welcome dinner': 12000, 'Luxury rooms': 22000, 'Easy pace': 4000, 'Honeymoon setup': 18000, 'Vegetarian meals': 3000 };
+  const HOTEL_LABEL = { standard: 'Standard', deluxe: 'Deluxe scenic', premium: 'Premium boutique', luxury: 'Luxury signature' };
+  const RIDE_LABEL  = { sedan: 'Private sedan', suv: '4×4 SUV', van: 'Family van', coaster: 'Group coach' };
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => 'PKR ' + Math.round(n).toLocaleString('en-PK');
+
+  /* ── Estimate ─────────────────────────────────────────── */
+  function estimate() {
+    const days  = +$('duration').value;
+    const hotel = $('hotel').value;
+    const ride  = $('transport').value;
+    if (!S.dest || !days || !hotel || !ride || S.adults < 1 || S.rooms < 1) return 0;
+    const people   = S.adults + S.children * .55;
+    const addons   = S.interests.reduce((t, k) => t + (INT[k] || 0), 0);
+    return BASE[S.dest]
+      + (days - 3) * 20500
+      + HOTEL[hotel]
+      + RIDE[ride] * Math.max(1, S.vehicles)
+      + STYLE[S.style]
+      + S.rooms * 15500
+      + people * 13250
+      + addons;
+  }
+
+  /* ── Itinerary ────────────────────────────────────────── */
+  function buildItinerary() {
+    const origin = $('origin').value;
+    const d = S.dest;
+    if (!origin || !d) return null;
+    const midLine = d === 'Skardu'
+      ? 'Upper Kachura, Shigar viewpoint, local bazaar and lakeside stop.'
+      : d === 'Kaghan Valley'
+      ? 'Kaghan river route, Saif-ul-Malook viewpoints and family stops.'
+      : d === 'Swat & Kalam'
+      ? 'Kalam valley drive, pine forest breaks and soft adventure stops.'
+      : 'Karimabad walk, Baltit or Altit Fort, and Attabad lake timing.';
+    const dayThree = S.style === 'adventure'
+      ? 'Jeep track, short hike, and high viewpoint schedule.'
+      : S.style === 'luxury'
+      ? 'Late breakfast, premium room time, curated dinner setup.'
+      : 'Soft sightseeing, café stop, local market and photo breaks.';
+    return [
+      { label: 'Day 1', title: 'Arrival & transfer', body: `Depart ${origin}, private transfer toward ${d}, comfort stops and check-in.` },
+      { label: 'Day 2', title: 'Destination highlight', body: midLine },
+      { label: 'Day 3', title: 'Personalised day', body: dayThree },
+      { label: 'Day 4', title: 'Return journey', body: `Breakfast, checkout, scenic drive back toward ${origin}.` }
+    ];
+  }
+
+  /* ── Update UI ────────────────────────────────────────── */
+  function update() {
+    const est    = estimate();
+    const origin = $('origin').value;
+    const days   = +$('duration').value;
+    const hotel  = $('hotel').value;
+    const ride   = $('transport').value;
+
+    // Quote panel
+    $('priceDisplay').textContent = fmt(est);
+    $('q-route').textContent     = origin && S.dest ? `${origin} → ${S.dest}` : 'Select origin & destination';
+    $('q-trip').textContent      = days ? `${days} days` : 'Select duration';
+    $('q-travelers').textContent = `${S.adults} adult${S.adults === 1 ? '' : 's'}, ${S.children} child${S.children === 1 ? '' : 'ren'}`;
+    $('q-comfort').textContent   = hotel && ride ? `${HOTEL_LABEL[hotel]} · ${RIDE_LABEL[ride]}` : 'Select hotel & transport';
+
+    // Match packages
+    $('matchOne').textContent = `${S.dest || 'Pakistan'} Signature Escape`;
+    $('matchTwo').textContent = S.style === 'adventure' ? 'Adventure Viewpoint Route'
+                              : S.style === 'luxury'    ? 'Slow Luxury Mountain Stay'
+                              : 'Family Scenic Route';
+
+    // Timeline
+    const items = buildItinerary();
+    const tl = $('timeline');
+    if (!items) {
+      tl.innerHTML = '<div class="tl-item"><div class="tl-dot" style="background:var(--mist);color:var(--muted)">—</div><div class="tl-content"><b>Select your details above</b><p>Your personalised itinerary preview will appear here.</p></div></div>';
+    } else {
+      tl.innerHTML = items.map((item, i) =>
+        `<div class="tl-item">
+          <div class="tl-dot">${i + 1}</div>
+          <div class="tl-content"><b>${item.title}</b><p>${item.body}</p></div>
+        </div>`
+      ).join('');
+    }
+
+    // WhatsApp href
+    const msg = encodeURIComponent(
+      `Hi ToursDePakistan! I'd like a quote:\n` +
+      `Route: ${origin || '?'} → ${S.dest || '?'}\n` +
+      `Duration: ${days ? days + ' days' : '?'}\n` +
+      `Guests: ${S.adults} adults, ${S.children} children, ${S.rooms} rooms\n` +
+      `Comfort: ${HOTEL_LABEL[hotel] || '?'} · ${RIDE_LABEL[ride] || '?'}\n` +
+      `Estimate: ${fmt(est)}`
+    );
+    const waURL = `https://wa.me/923703049245?text=${msg}`;
+    $('floatWa').href   = waURL;
+
+    // Design btn
+    const ready = hotel && ride && S.adults > 0 && S.rooms > 0 && $('name').value.trim() && $('phone').value.trim();
+    $('designBtn').disabled = !ready;
+
+    updateProgress();
+    updateLocks();
+  }
+
+  /* ── Progress ─────────────────────────────────────────── */
+  function updateProgress() {
+    const done = [
+      !!$('start').value,
+      !!$('origin').value,
+      !!S.dest,
+      !!$('duration').value,
+      !!$('hotel').value,
+      S.adults > 0 && S.rooms > 0 && !!$('transport').value,
+      !!$('name').value.trim() && !!$('phone').value.trim()
+    ];
+    const current = done.findIndex(v => !v);
+    const active  = current === -1 ? 6 : current;
+
+    document.querySelectorAll('.step-item').forEach((el, i) => {
+      el.classList.toggle('done',   i < active && done[i]);
+      el.classList.toggle('active', i === active);
+    });
+    document.querySelectorAll('.step-num').forEach((el, i) => {
+      el.textContent = done[i] && i < active ? '✓' : (i + 1);
+    });
+  }
+
+  /* ── Locks ────────────────────────────────────────────── */
+  function updateLocks() {
+    const hasDate  = !!$('start').value;
+    const hasOrig  = !!$('origin').value;
+    const hasDest  = !!S.dest;
+    const hasDur   = !!$('duration').value;
+    const hasHotel = !!$('hotel').value;
+    const hasRide  = !!$('transport').value;
+    const hasGuests= S.adults > 0 && S.rooms > 0;
+
+    const lock = (id, locked) => {
+      const el = $(id); if (!el) return;
+      el.disabled = locked;
+      el.closest?.('.field')?.classList.toggle('is-locked', locked);
+    };
+
+    lock('origin',    !hasDate);
+    lock('duration',  !hasDest);
+    lock('hotel',     !hasDur);
+    lock('transport', !hasDur);
+    lock('name',      !(hasHotel && hasRide && hasGuests));
+    lock('phone',     !(hasHotel && hasRide && hasGuests));
+    lock('notes',     !(hasHotel && hasRide && hasGuests));
+
+    // Counter boxes
+    document.querySelectorAll('.counter-box').forEach(b => b.classList.toggle('is-locked', !hasHotel));
+    document.querySelectorAll('.counter-btn').forEach(b => b.disabled = !hasHotel);
+
+    // Destination: locked until origin chosen
+    document.querySelectorAll('.dest-card').forEach(b => {
+      b.disabled = !hasOrig;
+      b.style.opacity = hasOrig ? '' : '.45';
+      b.style.pointerEvents = hasOrig ? '' : 'none';
+    });
+  }
+
+  /* ── Destination buttons ─────────────────────────────── */
+  document.querySelectorAll('.dest-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.dest-card').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      S.dest = btn.dataset.dest;
+      update();
+    });
+  });
+
+  /* ── Style buttons ────────────────────────────────────── */
+  document.querySelectorAll('.style-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.style-card').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      S.style = btn.dataset.style;
+      update();
+    });
+  });
+
+  /* ── Counter buttons ──────────────────────────────────── */
+  document.querySelectorAll('.counter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.key;
+      S[key] = Math.max(0, Math.min(12, S[key] + +btn.dataset.d));
+      $('v-' + key).textContent = S[key];
+      update();
+    });
+  });
+
+  /* ── Chip buttons ─────────────────────────────────────── */
+  document.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      const v = btn.dataset.interest;
+      if (btn.classList.contains('active') && !S.interests.includes(v)) S.interests.push(v);
+      else S.interests = S.interests.filter(x => x !== v);
+      update();
+    });
+  });
+
+  /* ── Form inputs ──────────────────────────────────────── */
+  ['start', 'origin', 'duration', 'hotel', 'transport', 'name', 'phone', 'notes'].forEach(id => {
+    $(id)?.addEventListener('input', update);
+  });
+
+  /* ── Action buttons ───────────────────────────────────── */
+  $('designBtn').addEventListener('click', () => {
+    document.querySelector('.sidebar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('whatsappBtn').addEventListener('click', () => {
+    const msg = encodeURIComponent(
+      `Hi ToursDePakistan! I'd like a quote:\n` +
+      `Route: ${$('origin').value || '?'} → ${S.dest || '?'}\n` +
+      `Duration: ${$('duration').value ? $('duration').value + ' days' : '?'}\n` +
+      `Guests: ${S.adults} adults, ${S.children} children, ${S.rooms} rooms\n` +
+      `Estimate: ${fmt(estimate())}`
+    );
+    window.open(`https://wa.me/923703049245?text=${msg}`, '_blank');
+  });
+  $('reserveBtn').addEventListener('click', () => window.open($('floatWa').href, '_blank'));
+  $('resetBtn').addEventListener('click', () => location.reload());
+
+  /* ── FAQ icon toggling ────────────────────────────────── */
+  document.querySelectorAll('details').forEach(el => {
+    el.addEventListener('toggle', () => {
+      const icon = el.querySelector('.faq-icon');
+      if (icon) icon.textContent = el.open ? '−' : '+';
+    });
+  });
+
+  /* ── Mobile nav ───────────────────────────────────────── */
+  $('hamburgerBtn').addEventListener('click', () => $('mobileNav').classList.add('open'));
+  $('mobileClose').addEventListener('click',  () => $('mobileNav').classList.remove('open'));
+
+  /* ── Init ─────────────────────────────────────────────── */
+  update();
+</script>
+</body>
+</html>
